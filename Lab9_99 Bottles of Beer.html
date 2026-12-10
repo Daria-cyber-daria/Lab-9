@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>99 Bottles of Beer</title>
+<meta name="song" content="A simple web page that prints the traditional counting song 99 Bottles of Beer.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+</head>
+<body>
+<div id="main">
+<h1>99 Bottles of Beer</h1>
+<p class="sub">Click the button and a for loop counts down from 99 to 1.</p>
+<button onclick="sing()">Sing the song</button>
+<div id="lyrics"></div>
+</div>
+
+<script>
+function bottles(n){
+  if(n===0){return "no more bottles";}
+  if(n===1){return "1 bottle";}
+  return n+" bottles";
+}
+function sing(){
+  var out=document.getElementById("lyrics");
+  out.innerHTML="";
+  for(var i=99;i>=1;i--){
+    out.innerHTML+='<div class="verse">'+
+      bottles(i)+" of beer on the wall, "+bottles(i)+" of beer.<br>"+
+      "Take one down, pass it around, "+bottles(i-1)+" of beer on the wall.</div>";
+  }
+  out.innerHTML+='<div class="verse">No more bottles of beer on the wall, no more bottles of beer.<br>'+
+    "Go to the store and buy some more, 99 bottles of beer on the wall.</div>";
+}
+</script>
+</body>
+</html>
